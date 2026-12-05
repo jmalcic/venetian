@@ -6,7 +6,6 @@ gemspec
 
 # Everything rake sync_version needs, so the Pull Request workflow can install only these with BUNDLE_ONLY=sync
 group :sync do
-  gem "playwright-ruby-client"
   gem "rake"
 end
 

@@ -19,6 +19,7 @@ module Venetian
               abort "missing sync_version" unless Rake::Task.task_defined?("sync_version")
               abort "missing release_source" unless Rake::Task.task_defined?("release_source")
               abort "test task defined" if Rake::Task.task_defined?("test")
+              abort "Playwright loaded" if defined?(Playwright)
             RUBY
 
             _, stderr, status = Bundler.with_original_env do

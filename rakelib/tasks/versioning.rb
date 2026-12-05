@@ -2,12 +2,12 @@
 
 require "json"
 require "open3"
-require "playwright/version"
 require "rake"
 require_relative "../../lib/venetian/upstream"
 require_relative "../../lib/venetian/version"
 require_relative "helpers"
 require_relative "signed_commit"
+require_relative "versioning/playwright_client"
 
 module Tasks
   module Versioning # :nodoc: all
@@ -15,7 +15,6 @@ module Tasks
     include Helpers
 
     NODE_RELEASES_URL = "#{Venetian::Upstream::NODE_DIST_URL}/index.json".freeze
-    CLIENT_REQUIREMENT = %("~> #{Gem::Version.new(Playwright::VERSION).segments.first(2).join(".")}.0").freeze
     VERSION_FILE = Venetian.const_source_location(:VERSION).first
     GEMSPEC_FILE = File.join(__dir__, "..", "..", "venetian.gemspec")
     CURRENT_VERSION = Gem::Version.new(Venetian::VERSION)
@@ -37,7 +36,7 @@ module Tasks
     private
 
     def released_playwright_version_current?
-      released_playwright_version == Playwright::COMPATIBLE_PLAYWRIGHT_VERSION
+      released_playwright_version == client.compatible_playwright_version
     end
 
     def patch
@@ -49,7 +48,7 @@ module Tasks
 
     def patch_version_file(playwright: false, node: false)
       patch_version_constants VERSION: patched_version_string,
-                              COMPATIBLE_PLAYWRIGHT_VERSION: (Playwright::COMPATIBLE_PLAYWRIGHT_VERSION if playwright),
+                              COMPATIBLE_PLAYWRIGHT_VERSION: (client.compatible_playwright_version if playwright),
                               NODE_VERSION: (latest_node_lts_version if node)
     end
 
@@ -60,7 +59,7 @@ module Tasks
     end
 
     def patch_gemspec
-      gsub gemspec_file, /(?<="playwright-ruby-client", ).+$/, CLIENT_REQUIREMENT
+      gsub gemspec_file, /(?<="#{PlaywrightClient::NAME}", ).+$/, client.requirement
     end
 
     def update_lockfile
@@ -70,6 +69,10 @@ module Tasks
     def push_signed_commit
       SignedCommit.new("Bump version to #{patched_version_string}", [version_file, gemspec_file, "Gemfile.lock"])
                   .push(current_branch)
+    end
+
+    def client
+      @client ||= PlaywrightClient.new
     end
 
     def latest_node_lts_version

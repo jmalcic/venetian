@@ -58,7 +58,7 @@ exe/playwright                           User-facing executable; exe/<platform>/
 rakelib/release_task.rb                  Release tasks: playwright-core download, per-platform tasks
 rakelib/release_task/platform_task.rb    <platform>:build/install/release, Node.js download and assembly
 rakelib/upstream_task.rb                 update_keys and update_node tasks (run by scheduled workflows)
-rakelib/tasks/                           Shared task code: helpers, signatures, versioning, signed commits, PRs
+rakelib/tasks/                           Shared task code: helpers, signatures, versioning, locked gems, signed commits, PRs
 rakelib/tasks/keys/                      Pinned Node.js release keys (node.kbx) and npm registry keys (npm.json)
 
 test/test_helper.rb                      Requires everything and defines the test DSL
