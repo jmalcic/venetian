@@ -3,8 +3,13 @@
 require "bundler/setup"
 require "bundler/gem_tasks"
 
-# With BUNDLE_ONLY=sync, neither the test and lint gems nor this gem are installed and set up
-if Bundler.settings[:only].then { |groups| groups.empty? || groups.include?(:default) }
+# With BUNDLE_WITHOUT=default:development, as in the workflows that run with the app token, no gems are installed or set
+# up and Ruby's bundled rake runs the version and upstream tasks
+if Bundler.settings[:without].include?(:default)
+  require "pathname"
+
+  $LOAD_PATH.unshift Pathname(__dir__).join("lib").to_path
+else
   require "minitest/test_task"
 
   Minitest::TestTask.create
@@ -14,10 +19,6 @@ if Bundler.settings[:only].then { |groups| groups.empty? || groups.include?(:def
   RuboCop::RakeTask.new
 
   task default: %i[test rubocop]
-else
-  require "pathname"
-
-  $LOAD_PATH.unshift Pathname(__dir__).join("lib").to_path
 end
 
 import "rakelib/release.rake"

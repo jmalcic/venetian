@@ -5,13 +5,16 @@ require_relative "../../rakelib/tasks/versioning"
 
 module Tasks
   class VersioningTest < Minitest::Test
+    Client = Data.define(:requirement, :compatible_playwright_version)
+
     class Versioned
       include Versioning
 
-      attr_accessor :node_releases, :version_file, :gemspec_file
+      attr_accessor :node_releases, :version_file, :gemspec_file, :client
 
       def initialize
         @node_releases = []
+        @client = Client.new(requirement: '"~> 1.65.0"', compatible_playwright_version: "1.65.1")
       end
 
       def node_version
@@ -68,7 +71,7 @@ module Tasks
 
       File.read(@versioned.version_file).then do |contents|
         assert_includes contents, %(VERSION = "#{@versioned.next_patch_version(Gem::Version.new(Venetian::VERSION))}")
-        assert_includes contents, %(COMPATIBLE_PLAYWRIGHT_VERSION = "#{Playwright::COMPATIBLE_PLAYWRIGHT_VERSION}")
+        assert_includes contents, 'COMPATIBLE_PLAYWRIGHT_VERSION = "1.65.1"'
         assert_includes contents, %(NODE_VERSION = "#{Venetian::NODE_VERSION}")
       end
     end
@@ -117,8 +120,7 @@ module Tasks
     test "patch gemspec rewrites the playwright-ruby-client requirement in the real gemspec" do
       @versioned.patch_gemspec
 
-      assert_match(/"playwright-ruby-client", "~> \d+\.\d+\.0"$/, File.binread(@versioned.gemspec_file))
-      assert_includes File.binread(@versioned.gemspec_file), %("playwright-ruby-client", #{Versioning::CLIENT_REQUIREMENT}\n)
+      assert_includes File.binread(@versioned.gemspec_file), %("playwright-ruby-client", "~> 1.65.0"\n)
     end
 
     test "next patch version bumps the last segment" do
