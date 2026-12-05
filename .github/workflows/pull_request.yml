@@ -10,22 +10,22 @@ jobs:
   sync:
     name: Sync version
     runs-on: ubuntu-latest
+    # Dependabot runs only get Dependabot secrets, so the app's private key is stored there rather than in the bot
+    # environment, which only main may use
     if: github.actor == 'dependabot[bot]'
     permissions:
       contents: read
     env:
-      BUNDLE_ONLY: sync
+      BUNDLE_WITHOUT: default:development
 
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.head_ref }}
           persist-credentials: false
-      - name: Install Ruby and gems
+      - name: Install Ruby
         uses: ruby/setup-ruby@v1.345.0
         with:
-          bundler-cache: true
-          cache-version: sync
           ruby-version: ruby
       - name: Create a token for the version bump
         id: token
@@ -37,4 +37,4 @@ jobs:
       - name: Run version sync rake task
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
-        run: bundle exec rake sync_version
+        run: rake sync_version

@@ -11,19 +11,24 @@ module Venetian
         extend ActiveSupport::Concern
 
         included do
-          test "Rakefile defines the version tasks with only the sync group" do
+          test "Rakefile defines the version and upstream tasks without setting up any gems" do
             script = <<~RUBY
               require "rake"
               Rake.application.init("rake", [])
               Rake.application.load_rakefile
-              abort "missing sync_version" unless Rake::Task.task_defined?("sync_version")
-              abort "missing release_source" unless Rake::Task.task_defined?("release_source")
+              %w[sync_version release_source update_keys:pull_request update_node:pull_request].each do |name|
+                abort "missing \#{name}" unless Rake::Task.task_defined?(name)
+              end
               abort "test task defined" if Rake::Task.task_defined?("test")
-              abort "Playwright loaded" if defined?(Playwright)
+              begin
+                require "playwright"
+                abort "playwright-ruby-client set up"
+              rescue LoadError
+              end
             RUBY
 
             _, stderr, status = Bundler.with_original_env do
-              Open3.capture3({ "BUNDLE_ONLY" => "sync" }, RbConfig.ruby, "-rbundler/setup", "-e", script,
+              Open3.capture3({ "BUNDLE_WITHOUT" => "default:development" }, RbConfig.ruby, "-e", script,
                              chdir: root_dir.to_path)
             end
 
