@@ -1,0 +1,84 @@
+name: Bug report
+description: Something in Venetian isn't working as expected.
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Security vulnerabilities** shouldn't be reported here. Please use
+        [private vulnerability reporting](https://github.com/jmalcic/venetian/security/advisories/new) instead (see
+        [SECURITY.md](https://github.com/jmalcic/venetian/blob/main/SECURITY.md)).
+
+        If the problem is in Playwright itself, a browser, `playwright-ruby-client` or `capybara-playwright-driver`,
+        it's best reported to that project. If you're not sure, report it here.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: What you did, what you expected to happen, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest setup that shows the problem, e.g. a system test case and how you run it.
+      placeholder: |
+        1. Add `driven_by :playwright` to `ApplicationSystemTestCase`
+        2. Run `bin/rails test:system`
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: |
+        Any errors or backtraces. If you can, run again with `VENETIAN_DEBUG=1` set and include the output.
+      render: text
+  - type: input
+    id: venetian-version
+    attributes:
+      label: Venetian version and platform
+      description: |
+        The output of `bundle exec gem list venetian` from your application's directory, which shows the version and
+        platform Bundler uses.
+      placeholder: venetian (x.y.z x86_64-linux)
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      description: Including the distribution and version on Linux.
+      placeholder: Ubuntu 24.04
+    validations:
+      required: true
+  - type: input
+    id: ruby-version
+    attributes:
+      label: Ruby version
+      placeholder: 3.4.1
+    validations:
+      required: true
+  - type: dropdown
+    id: usage
+    attributes:
+      label: How are you using Venetian?
+      options:
+        - Rails system tests
+        - Capybara without Rails
+        - playwright-ruby-client without Capybara (venetian/playwright)
+        - The playwright executable or venetian:install task
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: |
+        Other versions (Rails, `playwright-ruby-client`, `capybara-playwright-driver`), the browser, whether this is
+        in CI, relevant environment variables such as `PLAYWRIGHT_BROWSERS_PATH` or `NODE_OPTIONS`, and so on.
