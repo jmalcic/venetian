@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Report a security vulnerability
-    url: https://github.com/jmalcic/venetian/security/advisories/new
-    about: Please report vulnerabilities privately, not in a public issue.
   - name: Playwright
     url: https://github.com/microsoft/playwright/issues
     about: Problems with Playwright itself or its browser builds.
