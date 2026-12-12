@@ -24,7 +24,7 @@ jobs:
           ref: ${{ github.head_ref }}
           persist-credentials: false
       - name: Install Ruby
-        uses: ruby/setup-ruby@v1.345.0
+        uses: ruby/setup-ruby@v1.348.0
         with:
           ruby-version: ruby
       - name: Create a token for the version bump
