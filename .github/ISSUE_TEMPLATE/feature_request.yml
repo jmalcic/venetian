@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a new feature or a change to how Venetian behaves.
+type: Feature
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Venetian packages Node.js and `playwright-core` and sets them up for `playwright-ruby-client` and
+        `capybara-playwright-driver`. Features of Playwright's API itself are best requested from those projects.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What you're trying to do, and what gets in the way today.
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: How do you imagine it working?
+      description: |
+        A rough idea of the design is enough: how you'd use it, what Venetian would do differently, and any trade-offs
+        or open questions you can see.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you've considered
+      description: Workarounds you're using now, or other approaches.

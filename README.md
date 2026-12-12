@@ -177,6 +177,7 @@ See [SECURITY.md](SECURITY.md) for how to report a vulnerability and other secur
 ## Contributing
 
 Bug reports and pull requests are welcome on GitHub at https://github.com/jmalcic/venetian.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started.
 This project is intended to be a safe, welcoming space for collaboration, and contributors are expected
 to adhere to the [code of conduct](https://www.ruby-lang.org/en/conduct/).
 
