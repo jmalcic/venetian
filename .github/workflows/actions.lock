@@ -5,31 +5,31 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/check_keys.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
     '.github/workflows/check_lockfile.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/gem_push.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
         - 'rubygems/release-gem@v1.5.0'
     '.github/workflows/main.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
     '.github/workflows/pull_request.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
     '.github/workflows/update_keys.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
     '.github/workflows/update_node.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/create-github-app-token@v3.4.0'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
     '.github/workflows/verify_build.yml':
         - 'actions/checkout@v7.0.1'
-        - 'ruby/setup-ruby@v1.348.0'
+        - 'ruby/setup-ruby@v1.349.0'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -41,9 +41,9 @@ dependencies:
         commit: 'sha1-f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         owner_id: 44036562
         repo_id: 642580244
-    'ruby/setup-ruby@v1.348.0':
-        ref: 'v1.348.0'
-        commit: 'sha1-7eaac3fe3108dfb746bef3a3c1a21344d57923c7'
+    'ruby/setup-ruby@v1.349.0':
+        ref: 'v1.349.0'
+        commit: 'sha1-d04e0ade5751d863a3a446549819cebffb0a6973'
         owner_id: 210414
         repo_id: 231208785
     'rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f':
