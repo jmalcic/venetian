@@ -20,7 +20,7 @@ module Tasks
     CURRENT_VERSION = Gem::Version.new(Venetian::VERSION)
 
     def sync_version_task
-      desc "Patches the version if the current compatible Playwright version is greater than the released version"
+      desc "Bumps the version if the current compatible Playwright version is greater than the released version"
       task :sync_version do
         patch unless released_playwright_version_current?
       end
@@ -47,7 +47,7 @@ module Tasks
     end
 
     def patch_version_file(playwright: false, node: false)
-      patch_version_constants VERSION: patched_version_string,
+      patch_version_constants VERSION: next_version(minor: playwright),
                               COMPATIBLE_PLAYWRIGHT_VERSION: (client.compatible_playwright_version if playwright),
                               NODE_VERSION: (latest_node_lts_version if node)
     end
@@ -67,7 +67,8 @@ module Tasks
     end
 
     def push_signed_commit
-      SignedCommit.new("Bump version to #{patched_version_string}", [version_file, gemspec_file, "Gemfile.lock"])
+      SignedCommit.new("Bump version to #{next_version(minor: true)}",
+                       [version_file, gemspec_file, "Gemfile.lock"])
                   .push(current_branch)
     end
 
@@ -105,8 +106,12 @@ module Tasks
       VERSION_FILE
     end
 
-    def patched_version_string
-      next_patch_version CURRENT_VERSION
+    def next_version(minor: false)
+      minor ? next_minor_version(CURRENT_VERSION) : next_patch_version(CURRENT_VERSION)
+    end
+
+    def next_minor_version(version)
+      [version.segments[0], version.segments[1].succ, 0].join(".")
     end
 
     def next_patch_version(version)

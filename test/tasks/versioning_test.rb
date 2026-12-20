@@ -21,7 +21,7 @@ module Tasks
         latest_node_lts_version
       end
 
-      public :patch_version_file, :patch_version_constants, :patch_gemspec, :next_patch_version
+      public :patch_version_file, :patch_version_constants, :patch_gemspec, :next_minor_version, :next_patch_version
 
       private
 
@@ -65,12 +65,12 @@ module Tasks
       end
     end
 
-    test "patch version file for playwright bumps the gem and compatible playwright versions, not node" do
+    test "patch version file for playwright bumps the gem minor and compatible playwright versions, not node" do
       @versioned.node_releases = nil
       @versioned.patch_version_file playwright: true
 
       File.read(@versioned.version_file).then do |contents|
-        assert_includes contents, %(VERSION = "#{@versioned.next_patch_version(Gem::Version.new(Venetian::VERSION))}")
+        assert_includes contents, %(VERSION = "#{@versioned.next_minor_version(Gem::Version.new(Venetian::VERSION))}")
         assert_includes contents, 'COMPATIBLE_PLAYWRIGHT_VERSION = "1.65.1"'
         assert_includes contents, %(NODE_VERSION = "#{Venetian::NODE_VERSION}")
       end
@@ -126,6 +126,11 @@ module Tasks
     test "next patch version bumps the last segment" do
       assert_equal "1.2.4", @versioned.next_patch_version(Gem::Version.new("1.2.3"))
       assert_equal "0.3.10", @versioned.next_patch_version(Gem::Version.new("0.3.9"))
+    end
+
+    test "next minor version bumps the minor segment and resets the patch segment" do
+      assert_equal "1.3.0", @versioned.next_minor_version(Gem::Version.new("1.2.3"))
+      assert_equal "1.10.0", @versioned.next_minor_version(Gem::Version.new("1.9.3"))
     end
   end
 end
