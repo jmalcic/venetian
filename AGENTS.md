@@ -47,7 +47,6 @@ lib/venetian/browser_installer.rb        Browser and system-dependency installat
 lib/venetian/trust_store.rb              Environment pointing the bundled Node at Ruby's certificate authorities
 lib/venetian/playwright_create_extensions.rb   Prepended into Playwright's create: bundled CLI as default
 lib/venetian/browser_runner_extensions.rb      Prepended into Capybara::Playwright::BrowserRunner: auto-install
-lib/venetian/connection_extensions.rb       Prepended into Playwright::Connection: raises ForkedConnectionError after fork
 lib/venetian/transport_extensions.rb        Prepended into Playwright::Transport: runs the bundled driver with TrustStore
 lib/venetian/system_test_case_extension.rb     driven_by tracking, browser install before parallel forking
 lib/venetian/railtie.rb                  Loads the Rake task, installs SystemTestCaseExtension

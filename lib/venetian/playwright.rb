@@ -3,7 +3,6 @@
 require "playwright"
 
 require "venetian/core"
-require "venetian/connection_extensions"
 require "venetian/transport_extensions"
 
 module Venetian # :nodoc:
