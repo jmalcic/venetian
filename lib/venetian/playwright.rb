@@ -6,7 +6,10 @@ require "venetian/core"
 require "venetian/connection_extensions"
 require "venetian/transport_extensions"
 
-module Venetian # :nodoc:
+#--
+# Capybara-free entry point.
+#++
+module Venetian
   # Starts Playwright using the bundled executable. Accepts the same arguments as +Playwright.create+,
   # so +:playwright_cli_executable_path+ can still be overridden.
   def self.start(**options, &)

@@ -7,8 +7,13 @@ require "venetian/executable"
 require "venetian/browser_installer"
 require "venetian/gemspec"
 
-module Venetian # :nodoc:
+#--
+# Shared core for both entry points: configuration and command helpers.
+#++
+module Venetian
   class << self
+    # Whether to install system dependencies along with browsers when they're installed automatically. Defaults to
+    # +true+.
     attr_accessor :auto_install_dependencies
   end
 
@@ -16,15 +21,15 @@ module Venetian # :nodoc:
 
   self.auto_install_dependencies = true
 
-  def self.execute(*, echo: true, **)
+  def self.execute(*, echo: true, **) # :nodoc:
     Executable.execute(*, echo: echo, **)
   end
 
-  def self.system(*, echo: true, **)
+  def self.system(*, echo: true, **) # :nodoc:
     Executable.system(*, echo: echo, **)
   end
 
-  def self.debug?
+  def self.debug? # :nodoc:
     ENV["VENETIAN_DEBUG"] == "1"
   end
 end
